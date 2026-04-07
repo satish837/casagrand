@@ -31,7 +31,7 @@ export default function RootLayout({ children }) {
         <Suspense fallback={null}>
             <UTMTracker />
         </Suspense>
-        {children}
+        <Suspense fallback={null}>{children}</Suspense>
       </body>
     </html>
   );
