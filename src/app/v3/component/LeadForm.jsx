@@ -1,10 +1,12 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useUTMs } from '@/hooks/useUTMs';
 import { User, Mail, Phone, Lock, ArrowRight, Loader2 } from 'lucide-react';
 
-export default function LeadForm({ className = "", projectName = "General Enquiry" }) {
+export default function LeadForm({ className = "", projectName = "" }) {
+    const router = useRouter();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState(null);
     const utmContext = useUTMs();
@@ -17,11 +19,10 @@ export default function LeadForm({ className = "", projectName = "General Enquir
         const formData = new FormData(e.target);
         const data = Object.fromEntries(formData.entries());
 
-        // Merge form data with project info and UTM/Context
         const payload = {
             ...data,
             projectInterested: projectName,
-            ...utmContext
+            ...utmContext,
         };
 
         try {
@@ -36,8 +37,18 @@ export default function LeadForm({ className = "", projectName = "General Enquir
             const result = await response.json();
 
             if (result.success) {
-                setSubmitStatus({ type: 'success', message: 'Thank you! We will contact you shortly.' });
-                e.target.reset();
+                if (typeof window !== 'undefined') {
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        event: 'generate_lead',
+                        user_data: {
+                            email: data.email,
+                            phone_number: data.phone,
+                        },
+                        project: result.project,
+                    });
+                }
+                router.push('/thank-you');
             } else {
                 setSubmitStatus({ type: 'error', message: result.message || 'Something went wrong.' });
             }

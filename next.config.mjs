@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
-const nextconfig = {
+const nextConfig = {
+  /* config options here */
   output: 'export', // This is the magic line
-  // ... other config
-}
-export default nextconfig;
+  images: {
+    unoptimized: true,
+  }
+};
+
+export default nextConfig;
