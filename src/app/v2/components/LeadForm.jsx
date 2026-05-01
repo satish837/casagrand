@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { User, Mail, Phone, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import { useUTMs } from '@/hooks/useUTMs';
+import { getLeadApiUrl } from '@/lib/leadApi';
 
 export default function LeadForm({ className = "", projectName = "" }) {
     const router = useRouter();
@@ -28,7 +29,7 @@ export default function LeadForm({ className = "", projectName = "" }) {
         };
 
         try {
-            const response = await fetch('/api/salesforce', {
+            const response = await fetch(getLeadApiUrl(), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

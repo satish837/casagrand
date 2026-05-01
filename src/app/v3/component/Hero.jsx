@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Loader2 } from 'lucide-react';
 import { useUTMs } from '@/hooks/useUTMs';
 import LeadForm from './LeadForm';
+import { getLeadApiUrl } from '@/lib/leadApi';
 
 const Hero = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -25,7 +26,7 @@ const Hero = () => {
         };
 
         try {
-            const response = await fetch('/api/salesforce', {
+            const response = await fetch(getLeadApiUrl(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),

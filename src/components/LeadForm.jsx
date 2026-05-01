@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUTMs } from '@/hooks/useUTMs';
+import { getLeadApiUrl } from '@/lib/leadApi';
 
 export default function LeadForm({ className = "", projectName = "" }) {
     const router = useRouter();
@@ -30,7 +31,7 @@ export default function LeadForm({ className = "", projectName = "" }) {
         setError('');
 
         try {
-            const response = await fetch('/api/salesforce', {
+            const response = await fetch(getLeadApiUrl(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
